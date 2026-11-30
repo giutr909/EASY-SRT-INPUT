@@ -1,8 +1,5 @@
-<<<<<<< Updated upstream
-# Input SRT
-=======
+
 # Easy SRT Input
->>>>>>> Stashed changes
 
 **English** | [Português (Brasil)](README.pt-BR.md)
 
