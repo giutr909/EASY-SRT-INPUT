@@ -63,16 +63,17 @@ $vcvars = Join-Path $vsPath "VC\Auxiliary\Build\vcvars64.bat"
 $libDir = Join-Path $deps "lib"
 New-Item -ItemType Directory -Force $libDir | Out-Null
 $dlls = Get-ChildItem $bin -Filter *.dll | Where-Object { $_.Name -match '^(obs|avcodec-\d+|avformat-\d+|avutil-\d+|swscale-\d+|swresample-\d+)\.dll$' }
+$ErrorActionPreference = "Continue" # vcvars prints harmless vswhere warnings on stderr
 foreach ($dll in $dlls) {
 	$name = $dll.BaseName
 	$def = Join-Path $libDir "$name.def"
 	$lib = Join-Path $libDir "$name.lib"
-	$out = cmd /c "`"$vcvars`" >nul && dumpbin /nologo /exports `"$($dll.FullName)`""
+	$out = cmd /c "`"$vcvars`" >nul && dumpbin /nologo /exports `"$($dll.FullName)`"" 2>$null
 	$exports = foreach ($line in $out) {
 		if ($line -match '^\s+\d+\s+[0-9A-F]+\s+[0-9A-F]{8}\s+(\S+)') { $Matches[1] }
 	}
 	Set-Content -Encoding ASCII $def (@("LIBRARY $($dll.Name)", "EXPORTS") + $exports)
-	cmd /c "`"$vcvars`" >nul && lib /nologo /machine:x64 /def:`"$def`" /out:`"$lib`"" | Out-Null
+	cmd /c "`"$vcvars`" >nul && lib /nologo /machine:x64 /def:`"$def`" /out:`"$lib`"" 2>&1 | Out-Null
 	if (-not (Test-Path $lib)) { throw "Could not create $lib" }
 	Write-Host ("  {0}: {1} exports" -f $dll.Name, @($exports).Count)
 }
