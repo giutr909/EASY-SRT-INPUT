@@ -81,6 +81,21 @@ scripts/     dependency setup and build scripts
 
 Issues and pull requests are welcome. Translations: add `data/locale/<lang>.ini` using the keys in `en-US.ini`.
 
+
 ## License
 
 Free and open-source software under the **GNU GPL v2 or later** (see [LICENSE](LICENSE)). You may use, study, modify and redistribute it under those terms. The plugin links against OBS Studio (GPL-2.0-or-later) and FFmpeg at runtime.
+
+
+<img width="767" height="634" alt="Captura de tela 2026-11-30 153151" src="https://github.com/user-attachments/assets/e3a7bcfc-6af2-4ab9-953a-60aa49f38806" />
+
+<img width="749" height="628" alt="Captura de tela 2026-11-30 153204" src="https://github.com/user-attachments/assets/aae3f60d-18cb-44af-8178-d8c5bcea1f71" />
+
+<img width="748" height="644" alt="Captura de tela 2026-11-30 153235" src="https://github.com/user-attachments/assets/fbc6d9c8-e045-4b8b-bdc6-be9e6789130e" />
+
+<img width="743" height="639" alt="Captura de tela 2026-11-30 153224" src="https://github.com/user-attachments/assets/5d839b37-3ee7-4fc8-8a50-514dfba3d975" />
+
+
+
+
+
