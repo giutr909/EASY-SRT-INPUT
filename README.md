@@ -1,4 +1,4 @@
-# OBS Input SRT
+# Input SRT
 
 **English** | [Português (Brasil)](README.pt-BR.md)
 
