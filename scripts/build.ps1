@@ -13,6 +13,6 @@ $iscc = @("$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe",
 		  "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
 		  "$env:ProgramFiles\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
 if (-not $iscc) { throw "Inno Setup 6 not found (winget install JRSoftware.InnoSetup)" }
-& $iscc "installer\obs-input-srt.iss"
+& $iscc "installer\easy-srt-input.iss"
 if ($LASTEXITCODE) { throw "Installer build failed" }
-Write-Host "Installer: $root\out\obs-input-srt-setup.exe"
+Write-Host "Installer: $root\out\easy-srt-input-setup.exe"

@@ -1,8 +1,8 @@
-# OBS Input SRT
+# Easy SRT Input
 
 [English](README.md) | **Português (Brasil)**
 
-Plugin **open source** para o **OBS Studio** que adiciona a fonte **SRT Input**. Ele recebe streams [SRT](https://github.com/Haivision/srt) ao vivo nos modos **Caller**, **Listener** ou **Rendezvous**, com parâmetros configuráveis.
+**Easy SRT Input** é um plugin **open source** para o **OBS Studio** que adiciona uma fonte de entrada SRT. Ele recebe streams [SRT](https://github.com/Haivision/srt) ao vivo nos modos **Caller**, **Listener** ou **Rendezvous**, com parâmetros configuráveis.
 
 O plugin não traz bibliotecas próprias de SRT ou codecs: usa o FFmpeg (compilado com libSRT) que já vem junto com o OBS Studio.
 
@@ -18,12 +18,12 @@ O plugin não traz bibliotecas próprias de SRT ou codecs: usa o FFmpeg (compila
 
 ## Instalação
 
-1. Baixe `obs-input-srt-setup.exe` na página de [Releases](../../releases) (ou compile, veja abaixo).
+1. Baixe `easy-srt-input-setup.exe` na página de [Releases](../../releases) (ou compile, veja abaixo).
 2. Feche o OBS Studio.
 3. Execute o instalador como administrador. Ele localiza o OBS Studio sozinho (não pede pasta) e copia:
-   - `<OBS>\obs-plugins\64bit\obs-input-srt.dll`
-   - `<OBS>\data\obs-plugins\obs-input-srt\locale\*.ini`
-4. Abra o OBS, clique em **+** em *Fontes* e escolha **SRT Input**.
+   - `<OBS>\obs-plugins\64bit\easy-srt-input.dll`
+   - `<OBS>\data\obs-plugins\easy-srt-input\locale\*.ini`
+4. Abra o OBS, clique em **+** em *Fontes* e escolha **Easy SRT Input**.
 
 Se o OBS perguntar sobre o Modo de Segurança após um fechamento incorreto, escolha o **modo normal**; o Modo de Segurança desativa plugins de terceiros.
 
@@ -71,7 +71,7 @@ Requisitos: Windows x64, Visual Studio com carga de trabalho C++, CMake 3.20+, g
 .\scripts\build.ps1
 ```
 
-O script executa `scripts\setup-deps.ps1` (baixa os headers do libobs e do FFmpeg e gera as bibliotecas de importação a partir do OBS instalado), compila a DLL com CMake e gera `out\obs-input-srt-setup.exe`. Um workflow do GitHub Actions (`.github/workflows/build.yml`) faz o mesmo e anexa o instalador às releases com tag `v*`.
+O script executa `scripts\setup-deps.ps1` (baixa os headers do libobs e do FFmpeg e gera as bibliotecas de importação a partir do OBS instalado), compila `easy-srt-input.dll` com CMake e gera `out\easy-srt-input-setup.exe`. Um workflow do GitHub Actions (`.github/workflows/build.yml`) faz o mesmo e anexa o instalador às releases com tag `v*`.
 
 ## Estrutura do projeto
 

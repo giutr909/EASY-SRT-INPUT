@@ -10,10 +10,10 @@ BEGIN
   BEGIN
 	BLOCK "040904B0"
 	BEGIN
-	  VALUE "FileDescription", "OBS Input SRT plugin\0"
-	  VALUE "InternalName", "obs-input-srt\0"
-	  VALUE "OriginalFilename", "obs-input-srt.dll\0"
-	  VALUE "ProductName", "OBS Input SRT\0"
+	  VALUE "FileDescription", "Easy SRT Input OBS plugin\0"
+	  VALUE "InternalName", "easy-srt-input\0"
+	  VALUE "OriginalFilename", "easy-srt-input.dll\0"
+	  VALUE "ProductName", "Easy SRT Input\0"
 	  VALUE "ProductVersion", PLUGIN_VERSION
 	  VALUE "LegalCopyright", "GPL-2.0-or-later\0"
 	END

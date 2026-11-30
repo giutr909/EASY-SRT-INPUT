@@ -1,12 +1,12 @@
-﻿#define AppName "OBS Input SRT"
+﻿#define AppName "Easy SRT Input"
 #define AppVersion "1.0.0"
-#define PluginId "obs-input-srt"
+#define PluginId "easy-srt-input"
 
 [Setup]
 AppId={{6B1E7C52-3A44-4D0B-9E0B-5C3F0A1D7A91}
 AppName={#AppName}
 AppVersion={#AppVersion}
-AppPublisher=OBS Input SRT contributors
+AppPublisher=Easy SRT Input contributors
 DefaultDirName={code:GetObsDir}
 DisableDirPage=yes
 UsePreviousAppDir=no
@@ -15,7 +15,7 @@ PrivilegesRequired=admin
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=..\out
-OutputBaseFilename=obs-input-srt-setup
+OutputBaseFilename=easy-srt-input-setup
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -33,6 +33,9 @@ Source: "..\dist\{#PluginId}\data\*"; DestDir: "{app}\data\obs-plugins\{#PluginI
 
 [InstallDelete]
 Type: filesandordirs; Name: "{commonappdata}\obs-studio\plugins\{#PluginId}"
+Type: files; Name: "{app}\obs-plugins\64bit\obs-input-srt.dll"
+Type: filesandordirs; Name: "{app}\data\obs-plugins\obs-input-srt"
+Type: filesandordirs; Name: "{commonappdata}\obs-studio\plugins\obs-input-srt"
 
 [Code]
 function GetObsDir(Param: String): String;

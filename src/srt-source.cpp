@@ -25,7 +25,7 @@ extern "C" {
 
 #include "srt-source.hpp"
 
-#define LOG_PREFIX "[obs-input-srt] "
+#define LOG_PREFIX "[easy-srt-input] "
 #define slog(level, fmt, ...) blog(level, LOG_PREFIX "'%s': " fmt, obs_source_get_name(source), ##__VA_ARGS__)
 
 namespace {
