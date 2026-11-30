@@ -54,14 +54,7 @@ The properties dialog is dynamic: the fields shown depend on **SRT Type**.
 - **Audio Track**: *All* mixes every audio stream in the incoming MPEG-TS; *Track N* selects the Nth audio stream.
 - The source reconnects automatically when the connection drops.
 
-### Quick test with ffmpeg
 
-OBS as **Listener** on port 9000:
-
-```
-ffmpeg -re -f lavfi -i testsrc2=size=1280x720:rate=30 -f lavfi -i sine=frequency=440:sample_rate=48000 ^
-  -c:v libx264 -preset ultrafast -tune zerolatency -c:a aac -f mpegts "srt://127.0.0.1:9000?mode=caller"
-```
 
 ## Build from source
 
