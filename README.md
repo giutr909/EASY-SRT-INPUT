@@ -1,0 +1,2 @@
+# OBS-SRT-INPUT
+O OBS SRT INPUT é um plugin desenvolvido para Windows que adiciona ao OBS Studio uma fonte exclusiva para recepção de sinais de áudio e vídeo utilizando o protocolo SRT (Secure Reliable Transport).  A solução permite inserir diretamente na lista de fontes do OBS uma entrada dedicada à recepção SRT, facilitando a integração de transmissões provenientes de encoders, câmeras, servidores de mídia, mochilinks e unidades móveis de produção.
