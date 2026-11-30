@@ -20,10 +20,13 @@ New-Item -ItemType Directory -Force $deps | Out-Null
 
 function Get-SparseTag($url, $tag, $dest, $paths) {
 	if (Test-Path $dest) { Remove-Item -Recurse -Force $dest }
-	git clone --quiet --depth 1 --branch $tag --filter=blob:none --sparse $url $dest
-	if ($LASTEXITCODE) { throw "git clone failed: $url" }
-	git -C $dest sparse-checkout set --no-cone @paths
-	if ($LASTEXITCODE) { throw "sparse-checkout failed" }
+	$prev = $ErrorActionPreference; $ErrorActionPreference = "Continue"
+	git clone --quiet --depth 1 --branch $tag --filter=blob:none --sparse $url $dest 2>&1 | Out-Null
+	if ($LASTEXITCODE) { $ErrorActionPreference = $prev; throw "git clone failed: $url" }
+	git -C $dest sparse-checkout set --no-cone @paths 2>&1 | Out-Null
+	$code = $LASTEXITCODE
+	$ErrorActionPreference = $prev
+	if ($code) { throw "sparse-checkout failed" }
 }
 
 # --- libobs headers ---
