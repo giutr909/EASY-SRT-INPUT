@@ -1,0 +1,10 @@
+/build/
+/deps/
+/dist/
+/out/
+/.vs/
+*.user
+*.obj
+*.pdb
+CMakeUserPresets.json
+/.vscode/

@@ -1,0 +1,25 @@
+#include <winver.h>
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION PLUGIN_VERSION_MAJOR, PLUGIN_VERSION_MINOR, PLUGIN_VERSION_PATCH, 0
+PRODUCTVERSION PLUGIN_VERSION_MAJOR, PLUGIN_VERSION_MINOR, PLUGIN_VERSION_PATCH, 0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_DLL
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+	BLOCK "040904B0"
+	BEGIN
+	  VALUE "FileDescription", "OBS Input SRT plugin\0"
+	  VALUE "InternalName", "obs-input-srt\0"
+	  VALUE "OriginalFilename", "obs-input-srt.dll\0"
+	  VALUE "ProductName", "OBS Input SRT\0"
+	  VALUE "ProductVersion", PLUGIN_VERSION
+	  VALUE "LegalCopyright", "GPL-2.0-or-later\0"
+	END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+	VALUE "Translation", 0x409, 1200
+  END
+END
