@@ -59,13 +59,9 @@ The properties dialog is dynamic: the fields shown depend on **SRT Type**.
 
 ## Build from source
 
-Requirements: Windows x64, Visual Studio with the C++ workload, CMake 3.20+, git, [Inno Setup 6](https://jrsoftware.org/isinfo.php) and OBS Studio 33+ installed (the build reads its libraries).
+See [BUILD.md](BUILD.md) for detailed build instructions using standard Windows tools (Git, CMake, Visual Studio, Inno Setup).
 
-```powershell
-.\scripts\build.ps1
-```
-
-This runs `scripts\setup-deps.ps1` (downloads libobs and FFmpeg headers, generates import libraries from the installed OBS), builds `easy-srt-input.dll` with CMake and produces `out\easy-srt-input-setup.exe`. A GitHub Actions workflow (`.github/workflows/build.yml`) does the same and attaches the installer to releases tagged `v*`.
+The build process is transparent and manual—no automated scripts. This allows developers to understand and review every step.
 
 ## Project layout
 
