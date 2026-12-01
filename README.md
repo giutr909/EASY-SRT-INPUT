@@ -59,13 +59,59 @@ The properties dialog is dynamic: the fields shown depend on **SRT Type**.
 
 ## Build from source
 
-Requirements: Windows x64, Visual Studio with the C++ workload, CMake 3.20+, git, [Inno Setup 6](https://jrsoftware.org/isinfo.php) and OBS Studio 33+ installed (the build reads its libraries).
+Requirements: Windows 10/11 x64, Visual Studio 2022+ with the C++ workload, CMake 3.20+, git, [Inno Setup 6](https://jrsoftware.org/isinfo.php) and OBS Studio 33+ installed (the build reads its libraries).
 
-```powershell
-.\scripts\build.ps1
+### Quick build
+
+Open Command Prompt or PowerShell in the repository folder and run:
+
+```cmd
+.\scripts\build.bat
 ```
 
-This runs `scripts\setup-deps.ps1` (downloads libobs and FFmpeg headers, generates import libraries from the installed OBS), builds `easy-srt-input.dll` with CMake and produces `out\easy-srt-input-setup.exe`. A GitHub Actions workflow (`.github/workflows/build.yml`) does the same and attaches the installer to releases tagged `v*`.
+This performs the full build chain:
+1. Checks/installs dependencies (libobs headers, FFmpeg headers, import libraries)
+2. Runs CMake to configure the build
+3. Builds the plugin DLL (`easy-srt-input.dll`)
+4. Builds the Windows installer (`out\easy-srt-input-setup.exe`)
+
+### Manual build steps
+
+If you prefer to run steps individually or troubleshoot:
+
+**Step 1: Set up dependencies** (required once per environment)
+```cmd
+.\scripts\setup-deps.bat
+```
+
+This downloads:
+- libobs headers from the [OBS Studio](https://github.com/obsproject/obs-studio) repository (tag 33.0.3)
+- FFmpeg headers from the [FFmpeg](https://github.com/FFmpeg/FFmpeg) repository (tag n8.1)
+- Generates import libraries from your installed OBS Studio's DLLs
+
+Pass a custom OBS path if needed:
+```cmd
+.\scripts\setup-deps.bat -ObsDir "C:\Path\To\OBS"
+```
+
+**Step 2: Build the plugin**
+```cmd
+cmake -S . -B build -G "Visual Studio 18 2026" -A x64
+cmake --build build --config Release
+```
+
+**Step 3: Build the installer**
+```cmd
+"C:\Program Files\Inno Setup 6\ISCC.exe" installer\easy-srt-input.iss
+```
+
+The installer is created at `out\easy-srt-input-setup.exe`.
+
+### Reviewing the build scripts
+
+The build scripts (`scripts\build.bat` and `scripts\setup-deps.bat`) are plain **batch files** — easily readable and reviewable. They use standard Windows tools and transparent command-line calls to `git`, `cmake`, `dumpbin`, and `lib.exe`. All operations are logged to the console.
+
+A GitHub Actions workflow (`.github/workflows/build.yml`) performs the same steps in CI and attaches the installer to releases tagged `v*`.
 
 ## Project layout
 

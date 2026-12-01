@@ -65,13 +65,59 @@ ffmpeg -re -f lavfi -i testsrc2=size=1280x720:rate=30 -f lavfi -i sine=frequency
 
 ## Compilar a partir do código-fonte
 
-Requisitos: Windows x64, Visual Studio com carga de trabalho C++, CMake 3.20+, git, [Inno Setup 6](https://jrsoftware.org/isinfo.php) e OBS Studio 33+ instalado (o build lê as bibliotecas dele).
+Requisitos: Windows 10/11 x64, Visual Studio 2022+ com carga de trabalho C++, CMake 3.20+, git, [Inno Setup 6](https://jrsoftware.org/isinfo.php) e OBS Studio 33+ instalado (o build lê as bibliotecas dele).
 
-```powershell
-.\scripts\build.ps1
+### Build rápido
+
+Abra o Prompt de Comando ou PowerShell na pasta do repositório e execute:
+
+```cmd
+.\scripts\build.bat
 ```
 
-O script executa `scripts\setup-deps.ps1` (baixa os headers do libobs e do FFmpeg e gera as bibliotecas de importação a partir do OBS instalado), compila `easy-srt-input.dll` com CMake e gera `out\easy-srt-input-setup.exe`. Um workflow do GitHub Actions (`.github/workflows/build.yml`) faz o mesmo e anexa o instalador às releases com tag `v*`.
+Isso executa a cadeia completa de build:
+1. Verifica/instala dependências (headers libobs, headers FFmpeg, bibliotecas de importação)
+2. Executa CMake para configurar o build
+3. Compila a DLL do plugin (`easy-srt-input.dll`)
+4. Compila o instalador Windows (`out\easy-srt-input-setup.exe`)
+
+### Build manual (passo a passo)
+
+Se preferir executar os passos individualmente ou fazer troubleshooting:
+
+**Passo 1: Preparar dependências** (necessário uma vez por ambiente)
+```cmd
+.\scripts\setup-deps.bat
+```
+
+Isso baixa:
+- Headers libobs do repositório [OBS Studio](https://github.com/obsproject/obs-studio) (tag 33.0.3)
+- Headers FFmpeg do repositório [FFmpeg](https://github.com/FFmpeg/FFmpeg) (tag n8.1)
+- Gera bibliotecas de importação a partir das DLLs do seu OBS Studio instalado
+
+Passe um caminho customizado do OBS se necessário:
+```cmd
+.\scripts\setup-deps.bat -ObsDir "C:\Caminho\Para\OBS"
+```
+
+**Passo 2: Compilar o plugin**
+```cmd
+cmake -S . -B build -G "Visual Studio 18 2026" -A x64
+cmake --build build --config Release
+```
+
+**Passo 3: Compilar o instalador**
+```cmd
+"C:\Program Files\Inno Setup 6\ISCC.exe" installer\easy-srt-input.iss
+```
+
+O instalador é criado em `out\easy-srt-input-setup.exe`.
+
+### Revisando os scripts de build
+
+Os scripts de build (`scripts\build.bat` e `scripts\setup-deps.bat`) são **arquivos batch simples** — fáceis de ler e revisar. Usam ferramentas padrão do Windows e chamadas transparentes para `git`, `cmake`, `dumpbin` e `lib.exe`. Todas as operações são exibidas no console.
+
+Um workflow do GitHub Actions (`.github/workflows/build.yml`) executa os mesmos passos em CI e anexa o instalador às releases com tag `v*`.
 
 ## Estrutura do projeto
 

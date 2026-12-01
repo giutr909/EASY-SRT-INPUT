@@ -4,13 +4,13 @@ project(easy-srt-input VERSION 1.0.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Dependencies are prepared by scripts/setup-deps.ps1
-set(DEPS_DIR "${CMAKE_SOURCE_DIR}/deps" CACHE PATH "Directory created by scripts/setup-deps.ps1")
+# Dependencies are prepared by scripts/setup-deps.bat
+set(DEPS_DIR "${CMAKE_SOURCE_DIR}/deps" CACHE PATH "Directory created by scripts/setup-deps.bat")
 
 foreach(_lib obs avcodec avformat avutil swscale swresample)
   file(GLOB _found "${DEPS_DIR}/lib/${_lib}*.lib")
   if(NOT _found)
-	message(FATAL_ERROR "Missing ${_lib} import library in ${DEPS_DIR}/lib. Run scripts/setup-deps.ps1 first.")
+	message(FATAL_ERROR "Missing ${_lib} import library in ${DEPS_DIR}/lib. Run scripts/setup-deps.bat first.")
   endif()
   list(GET _found 0 _path)
   set(LIB_${_lib} "${_path}")
