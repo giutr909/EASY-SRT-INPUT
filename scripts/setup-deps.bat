@@ -6,8 +6,6 @@ REM - libobs headers (obs-studio tag)
 REM - FFmpeg public headers (tag matching the FFmpeg bundled with OBS)
 REM - MSVC import libraries generated from the DLLs of an installed OBS Studio
 
-setlocal enabledelayedexpansion
-
 set "ObsDir=C:\Program Files\obs-studio"
 set "ObsTag=33.0.3"
 set "FFmpegTag=n8.1"
@@ -44,7 +42,7 @@ if not exist "%obsSrc%\libobs\obs.h" (
         exit /b 1
     )
     cd /d "%obsSrc%"
-    git sparse-checkout set --no-cone /libobs/\*\*.h /libobs/obs-config.h || (
+    git sparse-checkout set --no-cone "/libobs/**/*.h" "/libobs/obs-config.h" || (
         echo ERROR: sparse-checkout failed
         exit /b 1
     )
@@ -72,8 +70,8 @@ if not exist "%ffSrc%\libavformat\avformat.h" (
         exit /b 1
     )
     cd /d "%ffSrc%"
-    git sparse-checkout set --no-cone /libavutil/\*\*.h /libavutil/\*/\*\*.h ^
-        /libavcodec/\*\*.h /libavformat/\*\*.h /libswscale/\*\*.h /libswresample/\*\*.h || (
+    git sparse-checkout set --no-cone "/libavutil/*.h" "/libavutil/*/*.h" ^
+        "/libavcodec/*.h" "/libavformat/*.h" "/libswscale/*.h" "/libswresample/*.h" || (
         echo ERROR: sparse-checkout failed
         exit /b 1
     )
@@ -119,59 +117,35 @@ if not exist "%vcvars%" (
 set "libDir=%deps%\lib"
 if not exist "%libDir%" mkdir "%libDir%"
 
-REM Generate import libraries from DLLs
-REM Use a temporary script to generate libraries more reliably
-set "tempScript=%temp%\gen_libs.bat"
-(
-    echo @echo off
-    echo setlocal enabledelayedexpansion
-    echo cd /d "%libDir%"
-) > "%tempScript%"
+call "%vcvars%" >nul 2>&1 || (
+    echo ERROR: Visual Studio environment setup failed
+    exit /b 1
+)
 
-for %%f in (obs.dll) do (
-    if exist "%bin%\%%f" (
-        (
-            echo REM Generating %%f import library
-            echo call "%vcvars%" ^>nul 2^>^&1
-            echo dumpbin /nologo /exports "%bin%\%%f" ^> _exports.txt
-            echo (
-            echo   echo LIBRARY %%~nf
-            echo   echo EXPORTS
-            echo   for /f "tokens=4" %%%%x in ('findstr /R "^[ ]*[0-9]" _exports.txt' do (
-            echo     echo %%%%x
-            echo   ^)
-            echo ^) ^> %%~nf.def
-            echo call "%vcvars%" ^>nul 2^>^&1
-            echo lib /nologo /machine:x64 /def:%%~nf.def /out:%%~nf.lib 2^>nul
-            echo if exist %%~nf.lib echo   %%f: import library created
-        ) >> "%tempScript%"
+for %%p in (obs.dll avcodec-*.dll avformat-*.dll avutil-*.dll swscale-*.dll swresample-*.dll) do (
+    if not exist "%bin%\%%p" (
+        echo ERROR: %%p not found in %bin%
+        exit /b 1
+    )
+    for %%f in ("%bin%\%%p") do (
+        call :makeLib "%%~ff" "%%~nf" || exit /b 1
     )
 )
 
-for %%f in (avcodec-62.dll avformat-62.dll avutil-60.dll swscale-7.dll swresample-5.dll) do (
-    if exist "%bin%\%%f" (
-        (
-            echo REM Generating %%f import library
-            echo call "%vcvars%" ^>nul 2^>^&1
-            echo dumpbin /nologo /exports "%bin%\%%f" ^> _exports.txt
-            echo (
-            echo   echo LIBRARY %%~nf
-            echo   echo EXPORTS
-            echo   for /f "tokens=4" %%%%x in ('findstr /R "^[ ]*[0-9]" _exports.txt' do (
-            echo     echo %%%%x
-            echo   ^)
-            echo ^) ^> %%~nf.def
-            echo call "%vcvars%" ^>nul 2^>^&1
-            echo lib /nologo /machine:x64 /def:%%~nf.def /out:%%~nf.lib 2^>nul
-            echo if exist %%~nf.lib echo   %%f: import library created
-        ) >> "%tempScript%"
-    )
-)
-
-call "%tempScript%"
-del /q "%tempScript%" "%libDir%\_exports.txt" >nul 2>&1
+del /q "%libDir%\_exports.txt" >nul 2>&1
 
 echo.
 echo Dependencies ready in %deps%
-endlocal
+exit /b 0
 
+:makeLib
+dumpbin /nologo /exports "%~1" > "%libDir%\_exports.txt" || exit /b 1
+findstr /R "^[ ]*[0-9]" "%libDir%\_exports.txt" >nul || exit /b 1
+(
+    echo LIBRARY %~nx1
+    echo EXPORTS
+    for /f "tokens=4" %%x in ('findstr /R "^[ ]*[0-9]" "%libDir%\_exports.txt"') do echo %%x
+) > "%libDir%\%~2.def"
+lib /nologo /machine:x64 /def:"%libDir%\%~2.def" /out:"%libDir%\%~2.lib" || exit /b 1
+echo   %~nx1: import library created
+exit /b 0

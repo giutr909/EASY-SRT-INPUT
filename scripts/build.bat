@@ -19,7 +19,7 @@ if not exist "deps\lib" (
 
 echo.
 echo Configuring CMake build...
-cmake -S . -B build -G "Visual Studio 18 2026" -A x64
+cmake -S . -B build -A x64
 if errorlevel 1 (
     echo ERROR: CMake configure failed
     exit /b 1
