@@ -1,5 +1,12 @@
 * text=auto
-*.ps1 text eol=crlf
+
+# PowerShell files are not part of this project
+*.ps1 linguist-vendored=true
+
+# Inno Setup config (optional language, not code)
 *.iss text eol=crlf
+
+# Binary files
 *.dll binary
 *.exe binary
+
